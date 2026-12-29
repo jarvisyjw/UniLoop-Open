@@ -4,347 +4,230 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UniLoop — Unified Loop Closure Detection from Retrieval to Geometric Verification and Relative Pose Estimation</title>
-<meta name="description" content="UniLoop reuses one geometric foundation model (MASt3R) for all three loop-closure decisions: global retrieval, loop verification and relative pose, from a single image encoding. IEEE ROBIO 2026." />
-<meta name="theme-color" content="#003974" />
-<script>
-  try {
-    const saved = localStorage.getItem("ul-theme");
-    document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
-</script>
+<meta name="description" content="UniLoop reuses one geometric foundation model (MASt3R) for all three loop-closure decisions: global retrieval, loop verification and relative pose, from a single image encoding. Best Student Paper Award, IEEE ROBIO 2026." />
+<meta name="theme-color" content="#ffffff" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="UniLoop: Unified Loop Closure Detection" />
-<meta property="og:description" content="One geometric foundation model, one image encoding, three loop-closure decisions: retrieval, verification and relative pose." />
-<meta property="og:image" content="https://jarvisyjw.github.io/UniLoop-Open/static/img/teaser.webp" />
+<meta property="og:description" content="Best Student Paper Award, IEEE ROBIO 2026. One geometric foundation model, one image encoding, three loop-closure decisions: retrieval, verification and relative pose." />
+<meta property="og:image" content="https://jarvisyjw.github.io/UniLoop-Open/static/img/og_cover.jpg" />
 <meta property="og:url" content="https://jarvisyjw.github.io/UniLoop-Open/" />
 <link rel="canonical" href="https://jarvisyjw.github.io/UniLoop-Open/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/project-page.css?v=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/project-page.css?v=9" />
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to content</a>
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top">Uni<span>Loop</span></a>
-    <nav class="nav-links" aria-label="Section navigation">
-      <a href="#abstract-sec">Abstract</a>
-      <a href="#motivation">Motivation</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#demo">Demo</a>
-      <a href="#citation">Citation</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+<a class="skip" href="#top">Skip to content</a>
+<nav class="nav" aria-label="Sections">
+  <a class="brand" href="#top">UniLoop</a>
+  <div><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#slam">SLAM</a><a href="#citation">Cite</a></div>
+</nav>
+
+<main id="top" tabindex="-1">
+<header class="hero">
+  <div class="intro">
+    <p class="venue"><img src="static/logo/robio.png" alt="IEEE ROBIO 2026, Tengchong" /> <strong>Best Student Paper Award</strong></p>
+    <h1>UniLoop</h1>
+    <p class="sub">Unified Loop Closure Detection from Retrieval to Geometric Verification and Relative Pose Estimation</p>
+    <p class="lead">Has the robot been here before, is the match real, and where is it now? UniLoop answers all three with one geometric foundation model and one encoding per image.</p>
+    <div class="cta">
+      <a class="btn" href="https://arxiv.org/abs/2611.06378">Read the paper</a>
+      <a href="https://arxiv.org/pdf/2611.06378">PDF</a>
+      <a href="#citation">BibTeX</a>
+      <span>Code coming soon</span>
+    </div>
+    <p class="authors"><span>Jingwen Yu<sup>1,2,*</sup></span> <span>Pengyu Wang<sup>1,*</sup></span> <span>Jin Wu<sup>3</sup></span> <span>Weinan Chen<sup>4</sup></span> <span>Ping Tan<sup>1</sup></span> <span>Hong Zhang<sup>2,†</sup></span></p>
+    <p class="affil"><sup>1</sup> HKUST &ensp;<sup>2</sup> SUSTech &ensp;<sup>3</sup> USTB &ensp;<sup>4</sup> GDUT &ensp;<span><sup>*</sup> Equal contribution</span> &ensp;<span><sup>†</sup> Corresponding author</span></p>
+  </div>
+  <div class="recon" id="recon">
+    <img class="poster" src="static/recon/poster.webp" alt="Street scene in Hong Kong reconstructed in 3D from a query photo and a database photo, with both cameras drawn in place." fetchpriority="high" />
+    <canvas aria-label="Interactive 3D reconstruction of a query and a database photo. Drag to rotate."></canvas>
+    <div class="shots">
+      <button type="button" class="db" data-view="1" aria-pressed="false"><img src="static/recon/database_s.webp" alt="" /><span>Database</span></button>
+      <button type="button" class="q" data-view="0" aria-pressed="false"><img src="static/recon/query_s.webp" alt="" /><span>Query</span></button>
+    </div>
+    <p class="hint">Two photos, one forward pass. Drag to rotate, or tap a photo to stand at its camera.</p>
   </div>
 </header>
 
-<main id="top" tabindex="-1">
-  <header class="wrap hero">
-    <div class="hero-intro">
-      <p class="venue">IEEE ROBIO 2026 · AWARD FINALIST</p>
-      <h1>UniLoop: Unified Loop Closure Detection from Retrieval to Geometric Verification and Relative Pose Estimation</h1>
-      <p>One geometric foundation model, one image encoding, three loop-closure decisions. UniLoop reuses MASt3R's encoder for retrieval, its cross-view decoder for verification and its 3D heads for relative pose.</p>
-    </div>
-    <div class="cta">
-      <a class="btn-primary" href="https://arxiv.org/abs/2611.06378">Paper <span aria-hidden="true">↗</span></a>
-      <div class="hero-links">
-        <a href="https://arxiv.org/pdf/2611.06378">PDF</a>
-        <span class="soon">Code (coming soon)</span>
-        <a href="#citation">BibTeX</a>
+<section id="motivation" class="band">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Three models in a row, and one false match breaks the map</h2>
+        <dl class="why">
+          <dt>Redundant</dt><dd>A conventional pipeline runs a separate model for each decision, so the same keyframe is encoded three times and the stages never share features.</dd>
+          <dt>Brittle</dt><dd>Each module is solved in isolation. One upstream failure, such as a false match under a day–night change, becomes a wrong loop edge that corrupts the map.</dd>
+        </dl>
       </div>
+      <figure><a class="zoom" href="static/img/pipeline_doors.webp"><img src="static/img/pipeline_doors.webp" width="2000" height="1224" loading="lazy" alt="Three slabs for retrieval, verification and relative pose, each fed by its own encoder. A crack grows from one slab to the next until the pose graph shatters." /></a></figure>
     </div>
-    <div class="credits">
-      <p class="authors">
-        <span>Jingwen Yu<sup>1,2,*</sup></span> <span>Pengyu Wang<sup>1,*</sup></span> <span>Jin Wu<sup>3</sup></span>
-        <span>Weinan Chen<sup>4</sup></span> <span>Ping Tan<sup>1</sup></span> <span>Hong Zhang<sup>2,†</sup></span>
-      </p>
-      <p class="affil"><sup>1</sup> CKS Robotics Institute, Hong Kong University of Science and Technology</p>
-      <p class="affil"><sup>2</sup> Department of Electronic and Electrical Engineering, Southern University of Science and Technology</p>
-      <p class="affil"><sup>3</sup> School of Intelligent Science and Technology, University of Science and Technology Beijing</p>
-      <p class="affil"><sup>4</sup> BIRL, School of Electromechanical Engineering, Guangdong University of Technology</p>
-      <p class="notes"><sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author</p>
-    </div>
-  </header>
 
-  <div class="wrap hero-figure">
-    <figure class="paper-figure">
-      <a class="figure-link" href="static/img/teaser.webp" aria-label="Enlarge the UniLoop overview figure">
-        <img src="static/img/teaser.webp" width="2200" height="681" fetchpriority="high"
-          alt="Traditional loop closure cascades a place-recognition model, an image-matching model and RANSAC-PnP; UniLoop uses one geometric foundation model with retrieval, verification and pose heads." />
-      </a>
-      <figcaption>(a) A traditional cascade of separate models versus (b) UniLoop, which unifies retrieval, verification and relative pose in one MASt3R backbone: it reuses the image encoder for global retrieval, the cross-view decoder for pairwise verification and the geometric heads for relative pose constraints, sharing one image encoding across all stages.</figcaption>
-    </figure>
+    <h3 class="mid">No prior method learns all three decisions from one shared encoding</h3>
+    <div class="cover" role="table" aria-label="Which loop-closure stages each family of methods learns">
+      <div role="row"><p role="rowheader"><b>Visual place recognition</b>SALAD, MegaLoc</p><span role="cell" class="on"><b>Retrieval</b>learned descriptor</span><span role="cell" class="off"><b>Verification</b>not addressed</span><span role="cell" class="off"><b>Relative pose</b>not addressed</span></div>
+      <div role="row"><p role="rowheader"><b>Geometric verification</b>Matching + RANSAC, Doppelgangers++</p><span role="cell" class="off"><b>Retrieval</b>separate VPR needed</span><span role="cell" class="on"><b>Verification</b>separate model</span><span role="cell"><b>Relative pose</b>RANSAC from matches</span></div>
+      <div role="row"><p role="rowheader"><b>Foundation models in SLAM</b>MASt3R-SLAM, FLOCC-SLAM</p><span role="cell"><b>Retrieval</b>frozen or separate VPR</span><span role="cell"><b>Verification</b>heuristic thresholds</span><span role="cell" class="on"><b>Relative pose</b>frozen MASt3R</span></div>
+      <div role="row" class="ours"><p role="rowheader"><b>UniLoop</b>one MASt3R backbone, one encoding</p><span role="cell" class="on"><b>Retrieval</b>SALAD on encoder tokens</span><span role="cell" class="on"><b>Verification</b>head on decoder states</span><span role="cell" class="on"><b>Relative pose</b>MASt3R 3D heads</span></div>
+    </div>
+    <p class="key"><span><i class="on"></i>learned for the task</span><span><i></i>heuristic, classical or repurposed</span><span><i class="off"></i>not addressed</span></p>
   </div>
+</section>
 
-  <section id="abstract-sec" class="section tinted abstract" aria-labelledby="abstract-title">
-    <div class="wrap">
-      <h2 id="abstract-title">Abstract</h2>
-      <p>Loop closure detection conventionally cascades separate models for global retrieval, geometric verification, and relative pose estimation, leading to redundant computation and disconnected visual representations. We propose UniLoop, a unified framework that reuses the hierarchical representations of the pretrained geometric foundation model throughout this pipeline. A shared image encoder produces features for compact global descriptors; the same features are passed to the cross-view decoder for pairwise verification; and the original geometric predictions provide relative camera constraints for pose-graph optimization. Experiments on place recognition, loop verification, and relative pose estimation show that UniLoop improves loop-closure robustness and accuracy while reducing redundant backbone computation relative to modular pipelines. UniLoop achieves the best Recall@10 on MSLS (96.6) and Pitts30k (99.3) among the compared methods, while its verification branch reaches 95.63 AP and 96.29 ROC-AUC, surpassing the existing geometric verification baselines.</p>
-      <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>96.6</b><span>MSLS Recall@10, best among compared methods</span></div>
-        <div class="stat" role="listitem"><b>99.3</b><span>Pitts30k Recall@10, best among compared methods</span></div>
-        <div class="stat" role="listitem"><b>95.63</b><span>Loop-verification AP on MSLS (ROC-AUC 96.29)</span></div>
-      </div>
+<section id="method" class="band">
+  <div class="wrap">
+    <h2>One foundation model already contains all three stages</h2>
+    <p class="lede">MASt3R was built to reconstruct a pair of images. Its encoder, cross-view decoder and 3D heads line up with what loop closure needs, so UniLoop reads each decision off the layer that already holds it.</p>
+    <figure class="arch"><a class="zoom" href="static/img/architecture_v2.webp"><img src="static/img/architecture_v2.webp" width="2200" height="908" loading="lazy" alt="Two images pass through a shared ViT encoder. The tokens feed a SALAD head that produces global descriptors, then transformer decoders whose states feed a verification head and the camera and pointmap heads." /></a></figure>
+    <ol class="steps">
+      <li><h3>Retrieval, from the encoder</h3><p>A trainable SALAD head turns the encoder tokens into a compact global descriptor. The tokens are cached for the next stages.</p></li>
+      <li><h3>Verification, from the decoder</h3><p>Each retrieved candidate runs through the cross-view decoder on cached tokens. A light transformer head predicts the loop probability.</p></li>
+      <li><h3>Relative pose, from the 3D heads</h3><p>For accepted loops, the frozen heads give pointmaps, confidences and matches, which become a relative SE(3) constraint for the pose graph.</p></li>
+    </ol>
+
+    <h3 class="mid">Training: distill retrieval, mine hard negatives, train the verifier</h3>
+    <div class="train">
+      <div><h4>Stage I: retrieval adaptation</h4><p>On GSV-Cities, the last four encoder blocks and the SALAD head learn with a Multi-Similarity loss while distilling a frozen MegaLoc teacher.</p><img class="eq" src="static/img/loss_stage1.png" loading="lazy" alt="Stage I loss: Multi-Similarity loss plus weighted descriptor distillation loss" /></div>
+      <div><h4>Stage II: hard-negative mining</h4><p>The frozen retriever ranks MSLS candidates. Look-alikes that rank high but show another place are kept.</p>
+        <div class="mine"><img src="static/img/mine_1.webp" loading="lazy" alt="Query" /><img src="static/img/mine_2.webp" loading="lazy" alt="True loop" /><img src="static/img/mine_3.webp" loading="lazy" alt="True loop" /><img src="static/img/mine_4.webp" loading="lazy" alt="Hard negative" /><img src="static/img/mine_5.webp" loading="lazy" alt="Hard negative" /><img src="static/img/mine_6.webp" loading="lazy" alt="Hard negative" /></div>
+        <p class="key"><span><i class="b"></i>query</span><span><i class="g"></i>true loop</span><span><i class="r"></i>hard negative</span></p></div>
+      <div><h4>Stage III: verification training</h4><p>Only the verification transformer is trained, on true loops and the mined negatives. Encoder, decoder, retrieval and geometry heads stay frozen.</p><img class="eq" src="static/img/loss_stage3.png" loading="lazy" alt="Stage III loss: class-weighted cross-entropy on the loop probability" /></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="motivation" class="section" aria-labelledby="motivation-title">
-    <div class="wrap">
-      <h2 id="motivation-title">Why unify loop closure?</h2>
-      <div class="two-keys" style="margin-bottom:0">
-        <div><h3>Redundant</h3><p>A conventional pipeline runs a separate model for each decision, so the same keyframe is encoded again for retrieval, verification and pose, and the stages never share features or training objectives.</p></div>
-        <div><h3>Brittle</h3><p>Each module is solved in isolation. One upstream failure, such as a false match under a day–night change, becomes a wrong loop edge that corrupts the map.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="method" class="section tinted" aria-labelledby="method-title">
-    <div class="wrap">
-      <h2 id="method-title">Method</h2>
-      <figure class="paper-figure" style="margin-bottom:30px">
-        <a class="figure-link" href="static/img/architecture.webp" aria-label="Enlarge the UniLoop architecture">
-          <img src="static/img/architecture.webp" width="2200" height="907" loading="lazy"
-            alt="UniLoop architecture: a shared MASt3R ViT encoder feeds a SALAD head for global descriptors; the cross-view decoder feeds a verification head and the camera and pointmap heads." />
-        </a>
-        <figcaption>Architecture for a candidate pair (I<sub>i</sub>, I<sub>j</sub>). The shared encoder runs once per image; SALAD turns its tokens into global descriptors, and for each shortlisted pair the same tokens go through the cross-view decoder to the verification head and the retained camera and pointmap heads.</figcaption>
-      </figure>
-      <ol class="method-steps" role="list">
-        <li>
-          <h3>① Retrieval from the encoder</h3>
-          <p>A trainable SALAD head aggregates MASt3R encoder tokens into a compact global place descriptor, with no separate image backbone. The tokens are cached for the next stages.</p>
-        </li>
-        <li>
-          <h3>② Verification from the decoder</h3>
-          <p>For each retrieved candidate, the cross-view decoder runs on the cached tokens, and a lightweight verification transformer predicts the loop probability from the pair-conditioned decoder states.</p>
-        </li>
-        <li>
-          <h3>③ Relative pose from the 3D heads</h3>
-          <p>For accepted loops, the frozen MASt3R heads predict pointmaps, confidences and matches, which are converted into a relative camera constraint for the pose graph.</p>
-        </li>
-      </ol>
-      <h3 class="media-title" style="margin-top:34px">Three-stage training</h3>
-      <ol class="method-steps" role="list">
-        <li>
-          <h3>Stage I · Retrieval adaptation</h3>
-          <p>On GSV-Cities, the last encoder blocks and the SALAD head are trained with a Multi-Similarity loss while distilling descriptors from a frozen MegaLoc teacher.</p>
-        </li>
-        <li>
-          <h3>Stage II · Hard-negative mining</h3>
-          <p>The frozen Stage-I retriever ranks MSLS candidates; high-ranking non-matching pairs are kept as hard negatives, the look-alikes the verifier meets at inference.</p>
-        </li>
-        <li>
-          <h3>Stage III · Verification training</h3>
-          <p>Only the verification transformer is trained, on true loops and the mined hard negatives; the encoder, retrieval head, decoder and geometry heads stay frozen.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="results" class="section" aria-labelledby="results-title">
-    <div class="wrap">
-      <h2 class="section-title" id="results-title">Results</h2>
-
-      <div class="result-block">
-        <h3>Global retrieval</h3>
-        <p>UniLoop achieves the best Recall@10 on MSLS and Pitts30k and exceeds its MegaLoc teacher on MSLS Recall@10. Below, UniLoop finds the right place at Top-1 where SALAD picks a look-alike.</p>
-        <div class="result-grid">
-          <figure class="paper-figure">
-            <a class="figure-link" href="static/img/retrieval_top1.webp" aria-label="Enlarge the retrieval examples">
-              <img src="static/img/retrieval_top1.webp" width="2200" height="1394" loading="lazy"
-                alt="Top-1 retrieval for five MSLS queries: UniLoop, SALAD and MegaLoc. Green frames mark correct places within 25 m, red frames wrong places." />
-            </a>
-            <figcaption>Top-1 retrieval on MSLS val. Green: correct place (≤ 25 m); red: wrong place.</figcaption>
-          </figure>
-          <table class="res">
-            <caption>Recall@1 / Recall@10 (%). Full comparison in Table I of the paper.</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">MSLS val</th><th scope="col">Pitts30k</th></tr></thead>
-            <tbody>
-              <tr><td>NetVLAD</td><td>54.5 / 70.4</td><td>85.0 / 94.4</td></tr>
-              <tr><td>SALAD</td><td>88.2 / 95.0</td><td>92.3 / 97.4</td></tr>
-              <tr><td>CliqueMining</td><td>91.6 / 95.9</td><td>92.6 / 97.8</td></tr>
-              <tr><td>MegaLoc</td><td>91.0 / 95.8</td><td>94.1 / 98.2</td></tr>
-              <tr class="ours"><td>UniLoop (ours)</td><td>90.1 / 96.6</td><td>93.6 / 99.3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="result-block">
-        <h3>Loop verification</h3>
-        <p>The verification head accepts true loops and rejects perceptual aliasing. With hard negatives it reaches 95.63 AP and 96.29 ROC-AUC, ahead of SuperPoint + LightGlue and eLoFTR geometric verification and of the SALAD retrieval score.</p>
-        <div class="trio">
-          <figure class="paper-figure"><a class="figure-link" href="static/img/verif_tp.webp" aria-label="Enlarge the true-positive example"><img src="static/img/verif_tp.webp" width="1350" height="1422" loading="lazy" alt="A true loop that UniLoop accepts." /></a><figcaption>True positive (accepted)</figcaption></figure>
-          <figure class="paper-figure"><a class="figure-link" href="static/img/verif_alias.webp" aria-label="Enlarge the perceptual-aliasing example"><img src="static/img/verif_alias.webp" width="1350" height="1422" loading="lazy" alt="A look-alike pair from different places that UniLoop rejects." /></a><figcaption>Perceptual aliasing (rejected)</figcaption></figure>
-          <figure class="paper-figure"><a class="figure-link" href="static/img/verif_fail.webp" aria-label="Enlarge the failure case"><img src="static/img/verif_fail.webp" width="1350" height="1422" loading="lazy" alt="A failure case of the verifier." /></a><figcaption>Failure case</figcaption></figure>
-        </div>
-        <table class="res" style="margin-top:22px">
-          <caption>MSLS loop verification. MR: maximum recall at 100% precision (%).</caption>
-          <thead><tr><th scope="col">Method</th><th scope="col">Type</th><th scope="col">AP</th><th scope="col">ROC-AUC</th><th scope="col">MR</th></tr></thead>
+<section id="results" class="band">
+  <div class="wrap">
+    <h2>Right at Top-1, where others pick a look-alike</h2>
+    <div class="split wide">
+      <figure><a class="zoom" href="static/img/retrieval_top1_v2.webp"><img src="static/img/retrieval_top1_v2.webp" width="2200" height="1522" loading="lazy" alt="Five MSLS queries with the Top-1 result of UniLoop, SALAD and MegaLoc. UniLoop is within 25 metres every time; SALAD and MegaLoc are 25 to 38 metres off." /></a></figure>
+      <div>
+        <p class="big"><b>96.6</b> Recall@10 on MSLS val, the best among the compared methods</p>
+        <table>
+          <thead><tr><th scope="col">R@1 / R@10 (%)</th><th scope="col">MSLS val</th><th scope="col">Pitts30k</th></tr></thead>
           <tbody>
-            <tr><td>SALAD</td><td>Image retrieval</td><td>94.85</td><td>94.97</td><td>0.25</td></tr>
-            <tr><td>SuperPoint + LightGlue</td><td>Geometric verification</td><td>84.67</td><td>89.87</td><td>0.00</td></tr>
-            <tr><td>eLoFTR</td><td>Geometric verification</td><td>86.94</td><td>91.31</td><td>0.00</td></tr>
-            <tr class="ours"><td>UniLoop (ours)</td><td>Neural classifier</td><td>95.63</td><td>96.29</td><td>0.52</td></tr>
+            <tr><td>NetVLAD</td><td>54.5 / 70.4</td><td>85.0 / 94.4</td></tr>
+            <tr><td>SALAD</td><td>88.2 / 95.0</td><td>92.3 / 97.4</td></tr>
+            <tr><td>CliqueMining</td><td>91.6 / 95.9</td><td>92.6 / 97.8</td></tr>
+            <tr><td>MegaLoc</td><td>91.0 / 95.8</td><td>94.1 / 98.2</td></tr>
+            <tr class="ours"><td>UniLoop</td><td>90.1 / <b>96.6</b></td><td>90.7 / 96.9</td></tr>
           </tbody>
         </table>
+        <p class="note">Pitts30k is the test split. Table I of the paper lists UniLoop's score on the validation split instead (93.6 / 99.3).</p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="result-block">
-        <h3>Relative pose</h3>
-        <p>For a verified loop, the frozen MASt3R heads give pointmaps of both views in one frame, from which the relative pose is computed without a separate keypoint matcher or RANSAC-PnP. True loops align in 3D; look-alikes do not.</p>
-        <div class="result-grid">
-          <figure class="paper-figure">
-            <a class="figure-link" href="static/img/pose3d.webp" aria-label="Enlarge the relative-pose examples">
-              <img src="static/img/pose3d.webp" width="2200" height="1664" loading="lazy"
-                alt="Pointmaps of a verified true loop, aligned in 3D, and of a perceptual alias, which does not align." />
-            </a>
-            <figcaption>Left: a verified true loop aligns in 3D. Right: a perceptual alias does not.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <a class="figure-link" href="static/img/cover.webp" aria-label="Enlarge the query-database reconstruction">
-              <img src="static/img/cover.webp" width="2200" height="1137" loading="lazy"
-                alt="A query and a database image reconstructed together in 3D with their two cameras." />
-            </a>
-            <figcaption>One pair, one forward pass: query and database reconstructed in a shared frame.</figcaption>
-          </figure>
+<section class="band">
+  <div class="wrap">
+    <h2>Accepts the same street at night, rejects its double</h2>
+    <p class="lede">The verifier scores each pair with a loop probability, p. It holds up under changes in light, weather and viewpoint, and turns down streets that only look alike.</p>
+    <div class="pairs">
+      <figure><img src="static/img/pair_daynight.webp" width="1200" height="369" loading="lazy" alt="A street at night and the same street by day" /><figcaption><span>Day to night</span><b class="ok">0.99 accept</b></figcaption></figure>
+      <figure><img src="static/img/pair_weather.webp" width="1200" height="369" loading="lazy" alt="A road in gloom and the same road in sunshine" /><figcaption><span>Weather change</span><b class="ok">0.89 accept</b></figcaption></figure>
+      <figure><img src="static/img/pair_viewpoint.webp" width="1200" height="369" loading="lazy" alt="A cobbled street from two very different viewpoints" /><figcaption><span>Large viewpoint change</span><b class="ok">0.98 accept</b></figcaption></figure>
+      <figure><img src="static/img/pair_lookalike.webp" width="1200" height="369" loading="lazy" alt="Two different streets that look alike" /><figcaption><span>Look-alike street</span><b class="ok">0.18 reject</b></figcaption></figure>
+      <figure><img src="static/img/pair_rowhouses.webp" width="1200" height="369" loading="lazy" alt="Two different streets of similar row houses" /><figcaption><span>Similar row houses</span><b class="ok">0.26 reject</b></figcaption></figure>
+      <figure><img src="static/img/pair_failure.webp" width="1200" height="369" loading="lazy" alt="The same place seen from two directions, wrongly rejected" /><figcaption><span>Failure: this is the same place</span><b class="bad">0.19 reject</b></figcaption></figure>
+    </div>
+    <div class="split even">
+      <div>
+        <h3>Twice the recall at 100% precision</h3>
+        <p>Share of true loops kept on MSLS when not one false loop is allowed.</p>
+        <div class="bars">
+          <p><span>UniLoop</span><i class="us" style="width:47%"></i><b>0.52%</b></p>
+          <p><span>SALAD</span><i style="width:22.6%"></i><b>0.25%</b></p>
+          <p><span>SP + LightGlue</span><i style="width:0"></i><b>0.00%</b></p>
+          <p><span>eLoFTR</span><i style="width:0"></i><b>0.00%</b></p>
         </div>
-        <p class="limit"><strong>Limitations.</strong> UniLoop remains behind MegaLoc on Pitts250k and Tokyo 24/7 and behind dedicated VPR methods on Baidu indoor, and its MR of 0.52% shows the verifier does not yet keep every true loop at 100% precision. Extending UniLoop to multi-view geometric foundation models is future work.</p>
       </div>
+      <table>
+        <thead><tr><th scope="col">MSLS verification</th><th scope="col">AP</th><th scope="col">ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><td>SP + LightGlue</td><td>84.67</td><td>89.87</td></tr>
+          <tr><td>eLoFTR</td><td>86.94</td><td>91.31</td></tr>
+          <tr><td>SALAD score</td><td>94.85</td><td>94.97</td></tr>
+          <tr class="ours"><td>UniLoop</td><td><b>95.63</b></td><td><b>96.29</b></td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="demo" class="section tinted" aria-labelledby="demo-title">
-    <div class="wrap">
-      <h2 class="section-title" id="demo-title">Toward full SLAM</h2>
-      <p>We are integrating UniLoop into a SLAM system built on a geometric foundation model. These previews, recorded on our HKUST canteen sequence, show that target system. Integration is in progress: the loop closures in both videos come from the pipelines' existing retrieval and verification, not yet from UniLoop.</p>
-      <div class="video-block">
-        <h3 class="media-title" id="video-lc">Mapping without and with loop closure</h3>
-        <figure>
-          <video controls playsinline muted loop preload="none" width="1440" height="820"
-            poster="static/video/slam_loop_closure_poster.webp" aria-labelledby="video-lc" aria-describedby="video-lc-cap">
-            <source src="static/video/slam_loop_closure.mp4" type="video/mp4" />
-          </video>
-          <figcaption id="video-lc-cap">
-            <span>Left: without loop closure; right: with loop closure. Yellow is ground truth and blue the estimate. Green links are verified loops; red flashes are look-alike candidates that verification rejects.</span>
-            <a href="static/video/slam_loop_closure.mp4">Open MP4</a>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="video-block">
-        <h3 class="media-title" id="video-recon">Incremental reconstruction with loop closure</h3>
-        <figure>
-          <video controls playsinline muted loop preload="none" width="1280" height="720"
-            poster="static/video/slam_reconstruction_poster.webp" aria-labelledby="video-recon" aria-describedby="video-recon-cap">
-            <source src="static/video/slam_reconstruction.mp4" type="video/mp4" />
-          </video>
-          <figcaption id="video-recon-cap">
-            <span>The map grows as the camera moves; green links mark loop closures. The inset shows the current camera image.</span>
-            <a href="static/video/slam_reconstruction.mp4">Open MP4</a>
-          </figcaption>
-        </figure>
-      </div>
+<section class="band">
+  <div class="wrap split wide">
+    <figure><a class="zoom" href="static/img/pose3d_v2.webp"><img src="static/img/pose3d_v2.webp" width="2208" height="1670" loading="lazy" alt="Left: a verified true loop whose two pointmaps form one coherent building. Right: a perceptual alias whose pointmaps do not fit together." /></a></figure>
+    <div>
+      <h2>True loops align in 3D. Look-alikes don't.</h2>
+      <p>For a verified loop, the frozen MASt3R heads place both views in one frame. The relative pose comes straight from those pointmaps, with no separate keypoint matcher and no RANSAC-PnP.</p>
+      <h3>Where it falls short</h3>
+      <p>UniLoop trails MegaLoc on Pitts250k and Tokyo 24/7, and dedicated retrieval methods on Baidu indoor. Recall at 100% precision is still low for every method. Multi-view foundation models are the next step.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="citation" class="section" aria-labelledby="citation-title">
-    <div class="wrap">
-      <h2 id="citation-title">Citation</h2>
-      <div class="code-head">
-        <span class="t">BibTeX</span>
-        <button class="copy" type="button" data-copy="bibtex" aria-label="Copy BibTeX to clipboard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copy</span>
-        </button>
-      </div>
-      <pre id="bibtex"><code>@inproceedings{yu2026uniloop,
+<section id="slam" class="band slam">
+  <div class="wrap">
+    <h2>Toward a full SLAM system</h2>
+    <p class="lede">We are integrating UniLoop into a SLAM system built on a geometric foundation model. These previews from our HKUST canteen sequence show the target system; their loop closures come from the existing pipelines, not yet from UniLoop.</p>
+    <figure><video controls playsinline muted loop preload="none" width="1280" height="720" poster="static/video/slam_reconstruction_poster.webp" src="static/video/slam_reconstruction.mp4" aria-label="Incremental reconstruction with loop closure"></video>
+      <figcaption>The map grows as the camera moves. Green links mark loop closures.</figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" width="1440" height="820" poster="static/video/slam_loop_closure_poster.webp" src="static/video/slam_loop_closure.mp4" aria-label="Mapping without and with loop closure"></video>
+      <figcaption>Trajectory error drops from 0.67 m without loop closure (left) to 0.13 m with it (right). Red flashes are look-alike candidates that verification rejects.</figcaption></figure>
+  </div>
+</section>
+
+<section id="citation" class="band">
+  <div class="wrap">
+    <div class="cite"><h2>Citation</h2><button type="button" id="copy">Copy BibTeX</button></div>
+    <pre id="bibtex">@inproceedings{yu2026uniloop,
   title={UniLoop: Unified Loop Closure Detection from Retrieval to Geometric Verification and Relative Pose Estimation},
   author={Yu, Jingwen and Wang, Pengyu and Wu, Jin and Chen, Weinan and Tan, Ping and Zhang, Hong},
   booktitle={IEEE International Conference on Robotics and Biomimetics (ROBIO)},
   year={2026},
   eprint={2611.06378},
   archivePrefix={arXiv}
-}</code></pre>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <p><strong>UniLoop</strong> · HKUST · SUSTech · USTB · GDUT</p>
+}</pre>
   </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <ul>
+    <li><img src="static/logo/hkust.png" alt="" />CKS Robotics Institute, Hong Kong University of Science and Technology</li>
+    <li><img src="static/logo/sustech.png" alt="" />Department of Electronic and Electrical Engineering, Southern University of Science and Technology</li>
+    <li><img src="static/logo/ustb.svg" alt="" />School of Intelligent Science and Technology, University of Science and Technology Beijing</li>
+    <li><img src="static/logo/gdut.svg" alt="" />BIRL, School of Electromechanical Engineering, Guangdong University of Technology</li>
+  </ul>
 </footer>
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
-  <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
-  <figure>
-    <img id="lightbox-img" alt="" />
-    <figcaption id="lightbox-cap"></figcaption>
-  </figure>
-</dialog>
+
+<dialog id="box" aria-label="Enlarged figure"><form method="dialog"><button autofocus>Close</button></form><img alt="" /></dialog>
+<script src="assets/recon.js?v=5"></script>
 <script>
-(function () {
-  "use strict";
-  const root = document.documentElement;
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  function syncBrowserColor() {
-    const token = root.dataset.theme === "dark" ? "--bg-soft" : "--accent";
-    const color = getComputedStyle(root).getPropertyValue(token).trim();
-    if (color) themeColor.content = color;
-  }
-  syncBrowserColor();
-  document.querySelector(".theme-toggle").addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    syncBrowserColor();
-    try { localStorage.setItem("ul-theme", next); } catch {}
+{
+  const box = document.getElementById("box"), big = box.querySelector("img");
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); big.src = a.href; big.alt = a.firstElementChild.alt; box.showModal();
+  }));
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const plays = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause(); else if (!calm) v.play().catch(() => {});
+  }), { threshold: .4 });
+  document.querySelectorAll("video").forEach(v => plays.observe(v));
+
+  const copy = document.getElementById("copy"), bib = document.getElementById("bibtex");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(bib.textContent); copy.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(bib); copy.textContent = "Selected, press copy"; }
+    setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 2000);
   });
-  const links = [...document.querySelectorAll(".nav-links a")];
-  if ("IntersectionObserver" in window) {
-    const reading = new Map();
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) reading.set(entry.target.id, entry.isIntersecting);
-      const active = links.find(link => reading.get(link.hash.slice(1)));
-      for (const link of links) {
-        if (link === active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      }
-    }, { rootMargin: "-15% 0px -55% 0px" });
-    for (const link of links) observer.observe(document.getElementById(link.hash.slice(1)));
-  }
-  const dialog = document.getElementById("lightbox");
-  if (typeof dialog.showModal === "function") {
-    const fullImage = document.getElementById("lightbox-img");
-    for (const link of document.querySelectorAll(".figure-link")) {
-      link.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        fullImage.src = link.href;
-        fullImage.alt = link.querySelector("img").alt;
-        document.getElementById("lightbox-cap").textContent = link.closest("figure").querySelector("figcaption").textContent.trim();
-        dialog.showModal();
-      });
-    }
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => fullImage.removeAttribute("src"));
-  }
-  document.querySelectorAll(".copy").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const src = document.getElementById(btn.getAttribute("data-copy"));
-      if (!src) return;
-      const label = btn.querySelector("span");
-      const done = function () {
-        if (label) label.textContent = "Copied";
-        setTimeout(function () { if (label) label.textContent = "Copy"; }, 1900);
-      };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(src.textContent).then(done);
-      else { const r = document.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); done(); }
-    });
-  });
-})();
+}
 </script>
 </body>
 </html>
